@@ -1,5 +1,5 @@
 /* MSM Design Studio — rate chart tabs + quick estimator (vanilla JS)
-   Used on index.html (estimator only) and pricing.html (tabs + estimator). */
+   Used on pricing.html. */
 (function () {
   'use strict';
   var WA = 'https://wa.me/918282938283';
@@ -128,6 +128,8 @@
       el.addEventListener('input', calc);
       el.addEventListener('change', calc);
     });
+    /* pricing.html?type=interior opens the estimator on interiors */
+    if (new URLSearchParams(location.search).get('type') === 'interior') typeEl.value = 'interior';
     fillTiers();
     calc();
   });

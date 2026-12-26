@@ -1,0 +1,54 @@
+<section class="hero" id="home">
+  <div class="hero-media" aria-hidden="true">
+    <img src="/resources/hero/apartment-curved-balconies-dusk.webp"
+         srcset="/resources/thumbs/hero/apartment-curved-balconies-dusk-1100.webp 1100w, /resources/hero/apartment-curved-balconies-dusk.webp 1672w"
+         sizes="100vw" alt="" fetchpriority="high">
+  </div>
+
+  <div class="container hero-inner">
+    <h1 data-enter>Architects &amp; interior designers in Kolkata</h1>
+    <p class="hero-lead" data-enter>We design homes and workplaces, then build them with our own team, from the first site visit to handover.</p>
+    <div class="hero-actions" data-enter>
+      <a href="{{WA}}" class="btn btn--gold" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2z"/></svg>
+        WhatsApp us
+      </a>
+      <a href="/projects/" class="btn btn--ghost">See our projects</a>
+    </div>
+    <ul class="hero-trust" data-enter>
+      <li><span class="stars" aria-hidden="true">★★★★★</span> 5.0 from 24 client reviews</li>
+      <li>Construction from ₹1,800 / sq ft</li>
+      <li>Turnkey interiors from ₹1,400 / sq ft</li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="home-services" aria-labelledby="svcHead">
+  <div class="container">
+    <h2 class="sr-only" id="svcHead">Services</h2>
+    <ul class="svc-strip">
+{{SERVICES}}
+    </ul>
+  </div>
+</section>
+<section class="section"><div class="container">
+  <div class="row-head"><h2 class="h2">Selected projects</h2><a class="link-arrow" href="/projects/">See all projects</a></div>
+  <div class="pgrid pgrid--home">
+{{PROJECTS}}
+  </div>
+</div></section>
+{{SLIDER}}
+<section class="price-teaser"><div class="container">
+  <h2 class="h2">Rates you can check before you call</h2>
+  <dl>
+    <div><dt>Construction</dt><dd>from ₹1,800 <small>/ sq ft built-up</small></dd></div>
+    <div><dt>Turnkey interiors</dt><dd>from ₹1,400 <small>/ sq ft carpet</small></dd></div>
+    <div><dt>Design only</dt><dd>from ₹20 <small>/ sq ft</small></dd></div>
+  </dl>
+  <div class="head-actions"><a class="btn btn--gold" href="/pricing.html#estimator">Estimate your project</a><a class="btn btn--ghost" href="/pricing.html">See the full rate chart</a></div>
+</div></section>
+<section class="section panel-light home-reviews"><div class="container">
+{{REVIEWS}}
+</div></section>
+{{CTA}}

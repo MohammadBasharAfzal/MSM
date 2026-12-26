@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var RES = 'resources/';
+  var RES = '/resources/';
   var WA = 'https://wa.me/918282938283';
 
   /* Image lists live in js/gallery-data.js (descriptive file names, alt text, thumb sizes). */
@@ -60,13 +60,13 @@
     var lbImg = document.getElementById('lbImg');
     var lbTitle = document.getElementById('lbTitle');
     var lbCount = document.getElementById('lbCount');
-    var current = { key: null, images: [], i: 0 };
+    var current = { title: '', images: [], i: 0 };
     var lastFocus = null;
 
     function renderLb() {
       var img = current.images[current.i];
       lbImg.src = img.src;
-      lbImg.alt = img.alt || (GALLERIES[current.key].title + ', image ' + (current.i + 1));
+      lbImg.alt = img.alt || (current.title + ', image ' + (current.i + 1));
       lbCount.textContent = (current.i + 1) + ' / ' + current.images.length;
       /* preload neighbour */
       var next = current.images[(current.i + 1) % current.images.length];
@@ -75,10 +75,13 @@
     function openLb(key, start) {
       var g = GALLERIES[key];
       if (!g || !lb) return;
-      current.key = key;
-      current.images = g.images;
-      current.i = Math.min(Math.max(start || 0, 0), g.images.length - 1);
-      lbTitle.textContent = g.title;
+      showLb(g.title, g.images, start);
+    }
+    function showLb(title, images, start) {
+      current.title = title;
+      current.images = images;
+      current.i = Math.min(Math.max(start || 0, 0), images.length - 1);
+      lbTitle.textContent = title;
       renderLb();
       lastFocus = document.activeElement;
       lb.hidden = false;
@@ -127,6 +130,17 @@
       e.preventDefault();
       openLb(t.getAttribute('data-gallery'), parseInt(t.getAttribute('data-start') || '0', 10));
     });
+    /* project and service pages: open only that page's own images (plain links without JS) */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-shot]');
+      if (!a || !lb || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      var group = a.closest('[data-lightbox-group]');
+      var shots = Array.prototype.slice.call(group.querySelectorAll('[data-shot]'));
+      showLb(group.getAttribute('data-lightbox-group'), shots.map(function (s) {
+        return { src: s.getAttribute('href'), alt: s.querySelector('img').alt };
+      }), shots.indexOf(a));
+    });
 
     /* ---------- portfolio wall ---------- */
     var wall = document.getElementById('wall');
@@ -143,7 +157,7 @@
         for (var i = 0; i < max; i++) {
           ORDER.forEach(function (k) {
             var im = GALLERIES[k].images[i];
-            if (im && SKIP_IN_ALL.indexOf(im.src.replace(RES, '').replace('.webp', '')) === -1) items.push({ key: k, i: i, img: im });
+            if (im && SKIP_IN_ALL.indexOf(im.src.slice(RES.length).replace('.webp', '')) === -1) items.push({ key: k, i: i, img: im });
           });
         }
       } else {
@@ -192,22 +206,10 @@
         });
       });
       moreBtn.addEventListener('click', function () { wallState.shown += PAGE; renderWall(); });
-      renderWall();
-    }
-
-    /* ---------- process: active step drives the sticky image ---------- */
-    var steps = document.querySelectorAll('.step');
-    var stageImgs = document.querySelectorAll('.stage-frame img');
-    if (steps.length && 'IntersectionObserver' in window) {
-      var so = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (!en.isIntersecting) return;
-          var idx = parseInt(en.target.getAttribute('data-step'), 10);
-          steps.forEach(function (s, i) { s.classList.toggle('is-active', i === idx); });
-          stageImgs.forEach(function (im, i) { im.classList.toggle('is-active', i === idx); });
-        });
-      }, { rootMargin: '-45% 0px -50% 0px' });
-      steps.forEach(function (s) { so.observe(s); });
+      /* /projects/?show=elevation opens with that filter on */
+      var want = new URLSearchParams(location.search).get('show');
+      var wantBtn = want && GALLERIES[want] && document.querySelector('.filter[data-filter="' + want + '"]');
+      if (wantBtn) wantBtn.click(); else renderWall();
     }
 
     /* ---------- render vs built sliders ---------- */
@@ -253,10 +255,10 @@
           img.srcset = RES + 'thumbs/case-studies/' + c.slug + '/' + n + '.webp 760w, ' + caseSrc(c, n) + ' 1200w';
           img.src = caseSrc(c, n);
         };
-        set2(caseRender, 'render'); caseRender.alt = '3D render: ' + c.title.toLowerCase();
-        set2(caseBuilt, 'built'); caseBuilt.alt = 'Finished building: ' + c.title.toLowerCase();
+        set2(caseRender, 'render'); caseRender.alt = '3D image: ' + c.title.toLowerCase();
+        set2(caseBuilt, 'built'); caseBuilt.alt = 'Photograph: ' + c.title.toLowerCase();
         caseTitle.textContent = c.title; caseKicker.textContent = c.kicker;
-        caseQuote.href = WA + '?text=' + encodeURIComponent('Hi MSM Design, I saw "' + c.title + '" in your render vs reality projects. I would like to plan something similar.');
+        caseQuote.href = WA + '?text=' + encodeURIComponent('Hi MSM Design, I saw "' + c.title + '" on your website. I would like to plan something similar.');
         caseRange.value = 50; caseBa.style.setProperty('--pos', '50%');
         picker.querySelectorAll('button').forEach(function (b, j) {
           b.classList.toggle('is-active', j === i);
@@ -280,9 +282,9 @@
       document.getElementById('caseShare').addEventListener('click', function () {
         var c = CASES[currentCase];
         var url = SITE + '#render-vs-real';
-        var text = '3D render vs the finished building: ' + c.title + ' by MSM Design Studio, Kolkata.';
+        var text = '3D image and photograph: ' + c.title + ' by MSM Design Studio, Kolkata.';
         if (navigator.share) {
-          navigator.share({ title: 'Render vs reality · MSM Design Studio', text: text, url: url }).catch(function () {});
+          navigator.share({ title: 'MSM Design Studio', text: text, url: url }).catch(function () {});
         } else {
           window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank', 'noopener');
         }
@@ -333,30 +335,7 @@
         c.addEventListener('click', function () { showRoom(c.getAttribute('data-room')); });
       });
       showRoom('bedroom');
-      var roomEst = document.getElementById('roomEstimate');
-      if (roomEst) roomEst.addEventListener('click', function () {
-        var seg = document.querySelector('.seg-btn[data-mode="interior"]');
-        if (seg) seg.click();
-      });
     }
-
-    /* ---------- pricing: construction / interiors switch ---------- */
-    var segs = document.querySelectorAll('.seg-btn');
-    var estType = document.getElementById('estType');
-    function setMode(mode, fromEstimator) {
-      segs.forEach(function (b) {
-        var on = b.getAttribute('data-mode') === mode;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-      document.querySelectorAll('[data-pkgs]').forEach(function (p) { p.hidden = p.getAttribute('data-pkgs') !== mode; });
-      if (estType && !fromEstimator && estType.value !== mode) {
-        estType.value = mode;
-        estType.dispatchEvent(new Event('change'));
-      }
-    }
-    segs.forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
-    if (estType && segs.length) estType.addEventListener('change', function () { setMode(estType.value, true); });
 
     /* ---------- contact form ---------- */
     var form = document.getElementById('contactForm');
