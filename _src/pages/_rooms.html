@@ -1,0 +1,33 @@
+<section class="section rooms" id="rooms">
+  <div class="container">
+    <div class="sec-head">
+      <h2>Which room are you planning?</h2>
+      <p>Choose a room to see designs we have drawn for it.</p>
+    </div>
+    <div class="room-chips" role="group" aria-label="Choose a room">
+      <button type="button" class="filter is-active" data-room="bedroom" aria-pressed="true">Bedroom</button>
+      <button type="button" class="filter" data-room="kitchen" aria-pressed="false">Kitchen</button>
+      <button type="button" class="filter" data-room="living" aria-pressed="false">Living room</button>
+      <button type="button" class="filter" data-room="kids" aria-pressed="false">Kids' room</button>
+      <button type="button" class="filter" data-room="dining" aria-pressed="false">Dining</button>
+      <button type="button" class="filter" data-room="bath" aria-pressed="false">Bathroom</button>
+      <button type="button" class="filter" data-room="balcony" aria-pressed="false">Balcony</button>
+      <button type="button" class="filter" data-room="wardrobe" aria-pressed="false">Walk-in closet</button>
+    </div>
+    <div class="room-stage" id="roomStage" aria-live="polite">
+      <div class="room-grid" id="roomGrid">
+        <button type="button" class="room-main" data-gallery="interiors" data-start="5"><img src="/resources/interiors/bedroom-arched-headboard.webp" alt="Bedroom with arched, lit headboard wall" loading="lazy"></button>
+      </div>
+      <div class="room-card">
+        <p class="spread-kicker" id="roomCount">Bedroom ideas</p>
+        <h3 id="roomTitle">Bedrooms</h3>
+        <p id="roomText">Fluted panels, upholstered headboards and wardrobes that disappear into the wall.</p>
+        <p class="room-price">Turnkey interiors from <strong>₹1,400 / sq ft</strong></p>
+        <div class="room-actions">
+          <a class="btn btn--gold" href="/pricing.html?type=interior#estimator" id="roomEstimate">Estimate my home</a>
+          <a class="btn btn--ghost" id="roomWa" href="https://wa.me/918282938283" target="_blank" rel="noopener noreferrer">Ask about this room</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
