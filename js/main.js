@@ -4,6 +4,21 @@
 (function () {
   'use strict';
 
+  /* old one-page links (msm-design.in/#pricing etc.) go to the new pages */
+  if (location.pathname === '/') {
+    var moved = {
+      '#projects': '/projects/',
+      '#work': '/projects/#work',
+      '#rooms': '/services/interiors/#rooms',
+      '#process': '/studio/#process',
+      '#pricing': '/pricing.html',
+      '#estimator': '/pricing.html#estimator',
+      '#studio': '/studio/',
+      '#contact': '/contact/'
+    }[location.hash];
+    if (moved) location.replace(moved);
+  }
+
   var RES = '/resources/';
   var WA = 'https://wa.me/918282938283';
 

@@ -5,7 +5,7 @@
    1. Create a Google Sheet, then Extensions > Apps Script. Replace the sample code with this file and save.
    2. Choose "setup" in the toolbar and press Run. Allow access when Google asks.
    3. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone.
-   4. Copy the web app URL (it ends in /exec) into LEADS_URL in js/rates.js.
+   4. Copy the web app URL (it ends in /exec) into LEADS_URL in js/quote.js.
    After editing this code: Deploy > Manage deployments > Edit > New version. The URL stays the same. */
 
 var STUDIO_EMAIL = 'msmdesignstudiokolkata@gmail.com';
@@ -13,7 +13,7 @@ var CONTACT = ['Lead ID', 'Created', 'Updated', 'Name', 'Mobile', 'On WhatsApp',
 var PROJECT = ['Status', 'Project', 'Package', 'Area (sq ft)', 'Toilets', 'Details', 'Estimate', 'Asked for it by', 'Estimate emailed', 'WhatsApp link'];
 var COLS = CONTACT.concat(PROJECT);
 
-/* same rates as DATA in js/rates.js: change both */
+/* same rates as DATA in js/quote.js: change both */
 var RATES = {
   construction: { label: 'Construction', tiers: {
     'Essential': [1800, 1950], 'Signature (Recommended)': [2150, 2350], 'Luxe': [2750, 3200], 'Architect Signature': [3500, null] } },

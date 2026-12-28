@@ -5,7 +5,7 @@
       - GA4:     analytics.google.com > Admin > Data streams > Web > Measurement ID (G-XXXXXXXXXX)
       - Clarity: clarity.microsoft.com > project > Settings > Overview > Project ID
    2. In GA4 > Admin > Events, mark these as key events (conversions):
-      generate_lead, whatsapp_click, call_click, estimate_whatsapp
+      generate_lead, whatsapp_click, call_click, quote_open
    ===================================================================== */
 (function () {
   'use strict';
@@ -78,8 +78,7 @@
       var href = a.getAttribute('href');
       var where = sectionOf(a);
       if (href.indexOf('wa.me/') !== -1) {
-        if (a.id === 'estCta') track('estimate_whatsapp', { location: where, estimate: document.getElementById('estSummary').value });
-        else track('whatsapp_click', { location: where, project: interest.project, room: interest.room });
+        track('whatsapp_click', { location: where, project: interest.project, room: interest.room });
       } else if (href.indexOf('tel:') === 0) track('call_click', { location: where });
       else if (href.indexOf('mailto:') === 0) track('email_click', { location: where });
       else if (/\.pdf$/i.test(href)) track('rate_pdf_download', { file: href.split('/').pop() });
@@ -109,9 +108,8 @@
       range.removeEventListener('input', once);
     });
 
-    /* contact and estimate forms: attach source + interest so every enquiry arrives with context */
-    var form = document.getElementById('contactForm') || document.getElementById('estimator');
-    if (form) {
+    /* contact and quote forms: attach source + interest so every enquiry arrives with context */
+    document.querySelectorAll('#contactForm, #estimator').forEach(function (form) {
       form.addEventListener('submit', function () {
         var src = readSource() || {};
         var set = function (name, value) {
@@ -123,7 +121,7 @@
         set('first_visit', (src.date || '') + ' ' + (src.landing || ''));
         set('interested_in', [interest.project && 'Project: ' + interest.project, interest.room && 'Room: ' + interest.room].filter(Boolean).join(' | '));
       }, true);
-    }
+    });
     document.addEventListener('msm:lead', function (e) {
       track('generate_lead', { method: (e.detail && e.detail.method) || 'form', service: (e.detail && e.detail.service) || '' });
     });
