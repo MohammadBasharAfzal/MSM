@@ -5,7 +5,7 @@
       - GA4:     analytics.google.com > Admin > Data streams > Web > Measurement ID (G-XXXXXXXXXX)
       - Clarity: clarity.microsoft.com > project > Settings > Overview > Project ID
    2. In GA4 > Admin > Events, mark these as key events (conversions):
-      generate_lead, whatsapp_click, call_click, estimate_whatsapp
+      generate_lead, whatsapp_click, call_click, quote_open
    ===================================================================== */
 (function () {
   'use strict';
@@ -60,7 +60,7 @@
   })();
 
   /* what the visitor looked at, sent along with a form enquiry */
-  var interest = { project: '', room: '', estimate: '' };
+  var interest = { project: '', room: '' };
 
   function sectionOf(el) {
     var s = el.closest('section[id], header, footer, .action-bar');
@@ -78,8 +78,7 @@
       var href = a.getAttribute('href');
       var where = sectionOf(a);
       if (href.indexOf('wa.me/') !== -1) {
-        if (a.id === 'estCta') track('estimate_whatsapp', { location: where, estimate: interest.estimate });
-        else track('whatsapp_click', { location: where, project: interest.project, room: interest.room });
+        track('whatsapp_click', { location: where, project: interest.project, room: interest.room });
       } else if (href.indexOf('tel:') === 0) track('call_click', { location: where });
       else if (href.indexOf('mailto:') === 0) track('email_click', { location: where });
       else if (/\.pdf$/i.test(href)) track('rate_pdf_download', { file: href.split('/').pop() });
@@ -109,29 +108,8 @@
       range.removeEventListener('input', once);
     });
 
-    /* estimator: record the final estimate shown (debounced) */
-    var est = document.getElementById('estValue');
-    if (est) {
-      var timer;
-      ['estType', 'estTier', 'estArea', 'estToilets'].forEach(function (id) {
-        var el = document.getElementById(id);
-        if (!el) return;
-        el.addEventListener('change', function () {
-          clearTimeout(timer);
-          timer = setTimeout(function () {
-            if (est.closest('[hidden]')) return; /* cost not shown yet */
-            var type = document.getElementById('estType'), tier = document.getElementById('estTier');
-            interest.estimate = (type.options[type.selectedIndex] || {}).text + ' · ' +
-              (tier.options[tier.selectedIndex] || {}).text + ' · ' + document.getElementById('estArea').value + ' sq ft · ' + est.textContent;
-            track('estimate_view', { project_type: type.value, package: (tier.options[tier.selectedIndex] || {}).text, area: Number(document.getElementById('estArea').value) || 0 });
-          }, 800);
-        });
-      });
-    }
-
-    /* contact and estimate forms: attach source + interest so every enquiry arrives with context */
-    var form = document.getElementById('contactForm') || document.getElementById('estimator');
-    if (form) {
+    /* contact and quote forms: attach source + interest so every enquiry arrives with context */
+    document.querySelectorAll('#contactForm, #estimator').forEach(function (form) {
       form.addEventListener('submit', function () {
         var src = readSource() || {};
         var set = function (name, value) {
@@ -141,9 +119,9 @@
         };
         set('lead_source', [src.source, src.medium, src.campaign].filter(Boolean).join(' / '));
         set('first_visit', (src.date || '') + ' ' + (src.landing || ''));
-        set('interested_in', [interest.project && 'Project: ' + interest.project, interest.room && 'Room: ' + interest.room, interest.estimate && 'Estimate: ' + interest.estimate].filter(Boolean).join(' | '));
+        set('interested_in', [interest.project && 'Project: ' + interest.project, interest.room && 'Room: ' + interest.room].filter(Boolean).join(' | '));
       }, true);
-    }
+    });
     document.addEventListener('msm:lead', function (e) {
       track('generate_lead', { method: (e.detail && e.detail.method) || 'form', service: (e.detail && e.detail.service) || '' });
     });
