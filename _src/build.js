@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://msm-design.in';
-const V = '20261226a';
+const V = '20261228a';
 const { PROJECTS, SERVICES } = require('./content.js');
 
 global.window = {};
@@ -28,11 +28,17 @@ function img(p, alt, sizes, eager) {
   if (!fs.existsSync(full) || !fs.existsSync(thumb)) throw new Error('Missing image: ' + p);
   const s = SIZES[p];
   if (!s) throw new Error('Image not listed in js/gallery-data.js: ' + p);
-  return `<img src="/resources/${p}.webp" srcset="/resources/thumbs/${p}.webp ${s[0]}w, /resources/${p}.webp 1600w" sizes="${sizes}" alt="${esc(alt)}" width="${s[0]}" height="${s[1]}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  /* mid (1000px) is for phones: the thumb is too soft there and the full photo too heavy */
+  const mid = fs.existsSync(path.join(ROOT, 'resources/mid', p + '.webp')) ? `/resources/mid/${p}.webp 1000w, ` : '';
+  return `<img src="/resources/${p}.webp" srcset="/resources/thumbs/${p}.webp ${s[0]}w, ${mid}/resources/${p}.webp 1600w" sizes="${sizes}" alt="${esc(alt)}" width="${s[0]}" height="${s[1]}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
 const NAV = [['Projects', '/projects/'], ['Services', '/services/'], ['Pricing', '/pricing.html'], ['Studio', '/studio/'], ['Contact', '/contact/']];
-const FONTS = 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Manrope:wght@400;500;600&display=swap';
+/* only the characters the site uses, so the font files stay small; page() stops the build if one is missing (★ → ⟷ always come from the system font) */
+const GLYPHS = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join('') + '₹–—·×…’©ä';
+const FONTS = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..500&family=Manrope:wght@400..600&display=swap&text=' + encodeURIComponent(GLYPHS);
+/* styles go inside the page: no extra round trip before the first paint */
+const css = f => fs.readFileSync(path.join(ROOT, 'css', f + '.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n').trim();
 
 function header(url) {
   const items = NAV.map(([t, h]) => {
@@ -98,6 +104,7 @@ ${SERVICES.map(s => `          <a href="/services/${s.slug}/">${esc(s.name)}</a>
 
 <div class="action-bar" role="group" aria-label="Quick contact">
   <a href="tel:+918282938283">Call</a>
+  <a href="/pricing.html#estimator">Free estimate</a>
   <a href="${WA_DEFAULT}" ${EXT} class="is-primary">WhatsApp</a>
 </div>`;
 
@@ -124,7 +131,7 @@ const BUSINESS = {
   address: { '@type': 'PostalAddress', streetAddress: '163, Ustad Eneyat Khan Road, Park Street', addressLocality: 'Kolkata', addressRegion: 'WB', postalCode: '700017', addressCountry: 'IN' },
   areaServed: 'Kolkata', legalName: 'MSM DESIGN STUDIO', taxID: '19ACCFM6357L1ZO',
   sameAs: ['https://www.instagram.com/msm.designstudio/', 'https://www.youtube.com/@msmdesignstudio', 'https://www.facebook.com/people/MSM-Design-Studio/61582014998999/'],
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '5.0', reviewCount: '24', bestRating: '5', worstRating: '1' }
+  aggregateRating: { '@type': 'AggregateRating', ratingValue: '5.0', reviewCount: '56', bestRating: '5', worstRating: '1' }
 };
 
 /* crumbs: [[name, url], ...] without Home */
@@ -164,8 +171,7 @@ ${o.noindex ? '<meta name="robots" content="noindex">' : `<meta name="descriptio
 <link rel="preload" as="style" href="${FONTS}">
 <link rel="stylesheet" href="${FONTS}" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="${FONTS}"></noscript>
-${o.head || ''}<link rel="stylesheet" href="/css/styles.css?v=${V}">
-${o.rateCss ? `<link rel="stylesheet" href="/css/rates.css?v=${V}">\n` : ''}<link rel="stylesheet" href="/css/pages.css?v=${V}">
+${o.head || ''}<style>${['styles', ...(o.rateCss ? ['rates'] : []), 'pages'].map(css).join('\n')}</style>
 ${ld.map(d => `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body class="${o.cls || 'inner'}">
@@ -180,6 +186,8 @@ ${scripts.map(s => `<script src="/js/${s}.js?v=${V}"></script>`).join('\n')}
 </body>
 </html>
 `;
+  const missing = [...new Set(html)].filter(c => c > '~' && !'★→⟷'.includes(c) && !GLYPHS.includes(c));
+  if (missing.length) throw new Error('Add to GLYPHS: ' + missing.join(' '));
   const out = path.join(ROOT, o.file || path.join(o.url, 'index.html'));
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, html);
@@ -187,8 +195,8 @@ ${scripts.map(s => `<script src="/js/${s}.js?v=${V}"></script>`).join('\n')}
 }
 
 /* ---------- shared blocks ---------- */
-const projectCard = (p, big, H = 'h3') => `<a class="pcard${big ? ' pcard--big' : ''}" href="/projects/${p.slug}/">
-  <span class="pcard-img">${img(p.cover, p.coverAlt, big ? '(max-width: 760px) 92vw, 700px' : '(max-width: 760px) 92vw, 400px')}</span>
+const projectCard = (p, big, H = 'h3', eager) => `<a class="pcard${big ? ' pcard--big' : ''}" href="/projects/${p.slug}/">
+  <span class="pcard-img">${img(p.cover, p.coverAlt, big ? '(max-width: 760px) 92vw, 700px' : '(max-width: 760px) 92vw, 400px', eager)}</span>
   <span class="pcard-type">${esc(p.type)}</span>
   <${H}>${esc(p.name)}</${H}>
 </a>`;
@@ -208,7 +216,8 @@ page({
   url: '/', file: 'index.html', cls: 'home', gallery: true,
   title: 'MSM Design Studio | Architects & Interior Designers in Kolkata',
   desc: 'Architects and interior designers on Park Street, Kolkata: architecture, construction, turnkey interiors, facades, 3D renders and scale models.',
-  head: `<link rel="preload" as="image" href="/resources/hero/apartment-curved-balconies-dusk.webp" imagesrcset="/resources/thumbs/hero/apartment-curved-balconies-dusk-1100.webp 1100w, /resources/hero/apartment-curved-balconies-dusk.webp 1672w" imagesizes="100vw">
+  head: `<link rel="preload" as="image" href="/resources/thumbs/hero/apartment-curved-balconies-dusk-phone.webp" media="(max-width: 760px) and (orientation: portrait)" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 760.1px), (orientation: landscape)" fetchpriority="high" href="/resources/hero/apartment-curved-balconies-dusk.webp" imagesrcset="/resources/thumbs/hero/apartment-curved-balconies-dusk-1100.webp 1100w, /resources/hero/apartment-curved-balconies-dusk.webp 1672w" imagesizes="100vw">
 <script>/* old one-page links (msm-design.in/#pricing etc.) go to the new pages */
 (function(){var m={'#projects':'/projects/','#work':'/projects/#work','#rooms':'/services/interiors/#rooms','#process':'/studio/#process','#pricing':'/pricing.html','#estimator':'/pricing.html#estimator','#studio':'/studio/','#contact':'/contact/'}[location.hash];if(m)location.replace(m);})();</script>
 `,
@@ -226,7 +235,7 @@ page({
   title: 'Projects | MSM Design Studio, Kolkata',
   desc: 'Homes, offices, hospitality interiors and facades by MSM Design Studio, Kolkata. Browse finished rooms, 3D designs, drawings and scale models.',
   body: fill(read('projects.html'), {
-    CARDS: PROJECTS.map(p => projectCard(p, false, 'h2')).join('\n'),
+    CARDS: PROJECTS.map((p, i) => projectCard(p, false, 'h2', i === 0)).join('\n'),
     CTA: cta('Have a similar space in mind?', 'Tell us which project caught your eye and we will talk through what yours could need.', 'Hi MSM Design, I was looking at your projects and would like to plan something similar.')
   })
 });

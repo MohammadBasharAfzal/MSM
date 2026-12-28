@@ -39,18 +39,19 @@
   }
   window.msmTrack = track;
 
-  /* ---------- where did this visitor come from? (first visit wins) ---------- */
+  /* ---------- where did this visitor come from? (first visit wins, unless an ad brought them back) ---------- */
   var SRC_KEY = 'msm_source';
   function readSource() {
     try { return JSON.parse(localStorage.getItem(SRC_KEY) || 'null'); } catch (e) { return null; }
   }
   (function rememberSource() {
-    if (readSource()) return;
     var q = new URLSearchParams(location.search);
+    var ad = q.get('utm_source') || q.get('gclid'); /* a tagged ad click replaces an older visit */
+    if (readSource() && !ad) return;
     var ref = document.referrer && document.referrer.indexOf(location.host) === -1 ? document.referrer : '';
     var src = {
-      source: q.get('utm_source') || (ref ? new URL(ref).hostname : 'direct'),
-      medium: q.get('utm_medium') || (ref ? 'referral' : 'none'),
+      source: q.get('utm_source') || (q.get('gclid') ? 'google' : ref ? new URL(ref).hostname : 'direct'),
+      medium: q.get('utm_medium') || (q.get('gclid') ? 'cpc' : ref ? 'referral' : 'none'),
       campaign: q.get('utm_campaign') || '',
       landing: location.pathname + location.hash,
       date: new Date().toISOString().slice(0, 10)
@@ -118,6 +119,7 @@
         el.addEventListener('change', function () {
           clearTimeout(timer);
           timer = setTimeout(function () {
+            if (est.closest('[hidden]')) return; /* cost not shown yet */
             var type = document.getElementById('estType'), tier = document.getElementById('estTier');
             interest.estimate = (type.options[type.selectedIndex] || {}).text + ' · ' +
               (tier.options[tier.selectedIndex] || {}).text + ' · ' + document.getElementById('estArea').value + ' sq ft · ' + est.textContent;
@@ -127,8 +129,8 @@
       });
     }
 
-    /* contact form: attach source + interest so every enquiry arrives with context */
-    var form = document.getElementById('contactForm');
+    /* contact and estimate forms: attach source + interest so every enquiry arrives with context */
+    var form = document.getElementById('contactForm') || document.getElementById('estimator');
     if (form) {
       form.addEventListener('submit', function () {
         var src = readSource() || {};

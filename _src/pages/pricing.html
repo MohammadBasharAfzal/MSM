@@ -3,25 +3,36 @@
   <p class="lead">Work out a rough cost first, then check exactly what each package includes.</p>
 </header>
 <div class="container est-wrap">
-<div class="estimator" id="estimator">
+<form class="estimator" id="estimator" method="POST" action="https://formspree.io/f/mjgekbay" novalidate>
       <div class="estimator__head">
-        <h2>Quick estimate</h2>
-        <p>Pick a package and enter your area. The range is a guide. The final cost is fixed in a signed BOQ after a site visit.</p>
+        <h2>Get a free estimate</h2>
+        <p>Pick a package, enter your area and tell us where to reach you. You will see an approximate cost straight away. The final cost is fixed in a signed BOQ after a site visit.</p>
       </div>
       <div class="estimator__form">
         <div class="field"><label for="estType">Project type</label>
-          <select id="estType"><option value="construction">Construction (built-up area)</option><option value="interior">Turnkey interiors (carpet area)</option></select></div>
-        <div class="field"><label for="estTier">Package</label><select id="estTier"></select></div>
-        <div class="field"><label for="estArea" id="estAreaLbl">Built-up area (sq ft)</label><input type="number" id="estArea" min="100" step="10" value="1500" inputmode="numeric"></div>
-        <div class="field" id="estToiletWrap" hidden><label for="estToilets">Number of toilets</label><input type="number" id="estToilets" min="0" max="12" step="1" value="2" inputmode="numeric"></div>
+          <select id="estType" name="project_type"><option value="construction">Construction (built-up area)</option><option value="interior">Turnkey interiors (carpet area)</option></select></div>
+        <div class="field"><label for="estTier">Package</label><select id="estTier" name="package"></select></div>
+        <div class="field"><label for="estArea" id="estAreaLbl">Built-up area (sq ft)</label><input type="number" id="estArea" name="area_sq_ft" min="100" step="1" value="1500" inputmode="numeric" required><p class="field-err" id="estArea-err" hidden>Enter an area of 100 sq ft or more.</p></div>
+        <div class="field" id="estToiletWrap" hidden><label for="estToilets">Number of toilets</label><input type="number" id="estToilets" name="toilets" min="0" max="12" step="1" value="2" inputmode="numeric"></div>
       </div>
-      <div class="estimator__out" aria-live="polite">
-        <div class="estimator__label">Indicative range</div>
+      <div class="estimator__out" id="estContact">
+        <div class="field"><label for="estName">Your name</label><input type="text" id="estName" name="name" autocomplete="name" pattern=".*\S.*" required><p class="field-err" id="estName-err" hidden>Add your name.</p></div>
+        <div class="field"><label for="estPhone">Mobile number</label><input type="tel" id="estPhone" name="phone" autocomplete="tel" placeholder="+91" pattern="\s*(\+?91|0)?[\s\-]*[6-9]([\s\-]*[0-9]){9}\s*|\s*\+(?!91)([\s\-]*[0-9]){8,15}\s*" required><p class="field-err" id="estPhone-err" hidden>Enter a 10-digit mobile number. Outside India, start with + and the country code.</p></div>
+        <div class="field"><label for="estEmail">Email</label><input type="email" id="estEmail" name="email" autocomplete="email" required><p class="field-err" id="estEmail-err" hidden>Enter an email address, like name@example.com.</p></div>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <input type="hidden" name="_subject" value="Free estimate request from the website">
+        <input type="hidden" name="estimate" id="estSummary">
+        <button type="submit" class="btn btn--gold">Show my estimate</button>
+        <p class="estimator__consent">By continuing, you agree that MSM Design Studio may call, WhatsApp or email you about this project.</p>
+      </div>
+      <div class="estimator__out" id="estResult" tabindex="-1" aria-live="polite" hidden>
+        <div class="estimator__label">Approximate cost</div>
         <div class="estimator__value" id="estValue">—</div>
         <div class="estimator__meta" id="estMeta"></div>
-        <a href="https://wa.me/918282938283" class="btn btn--gold" id="estCta" target="_blank" rel="noopener noreferrer">Send this estimate on WhatsApp</a>
+        <a href="https://wa.me/918282938283" class="btn btn--gold" id="estCta" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
+        <p class="estimator__saved" id="estSaved" role="status"></p>
       </div>
-    </div>
+    </form>
 </div>
 <section class="section rates" id="rates">
   <div class="container">
