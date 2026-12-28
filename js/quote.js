@@ -20,7 +20,7 @@
     /* same rates as RATES in _src/google-sheet/Code.gs: change both */
     var DATA = {
       construction: {
-        label: 'Construction',
+        label: 'Building Construction',
         areaLabel: 'Built-up area (sq ft)',
         tiers: [
           { name: 'Essential', lo: 1800, hi: 1950 },
@@ -31,7 +31,7 @@
         note: 'Material + labour, RCC residential with a normal foundation. Excludes approvals, soil testing, compound wall, lift and interiors.'
       },
       interior: {
-        label: 'Turnkey interiors',
+        label: 'Interior Services',
         areaLabel: 'Carpet area (sq ft)',
         tiers: [
           { name: 'Essential', lo: 1400, hi: 1600, bath: 125000 },

@@ -15,9 +15,9 @@ var COLS = CONTACT.concat(PROJECT);
 
 /* same rates as DATA in js/quote.js: change both */
 var RATES = {
-  construction: { label: 'Construction', tiers: {
+  construction: { label: 'Building Construction', tiers: {
     'Essential': [1800, 1950], 'Signature (Recommended)': [2150, 2350], 'Luxe': [2750, 3200], 'Architect Signature': [3500, null] } },
-  interior: { label: 'Turnkey interiors', tiers: {
+  interior: { label: 'Interior Services', tiers: {
     'Essential': [1400, 1600, 125000], 'Signature (Recommended)': [1800, 2000, 185000], 'Luxe': [2200, 2400, 275000] } }
 };
 

@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://msm-design.in';
-const V = '20261228c';
+const V = '20261228d';
 const { PROJECTS, SERVICES } = require('./content.js');
 
 global.window = {};
@@ -67,7 +67,7 @@ const FOOTER = `<footer class="site-footer">
     <div class="footer-top">
       <div class="footer-brand">
         MSM <span class="accent">Design</span>
-        <p>Architecture, construction, interiors, facades and 3D design in Kolkata.</p>
+        <p>Architectural services, building construction, interiors, facades and 3D renders in Kolkata.</p>
       </div>
       <div class="footer-links">
         <div class="footer-col">
@@ -222,7 +222,7 @@ const SLIDER = read('_slider.html');
 page({
   url: '/', file: 'index.html', cls: 'home', gallery: true,
   title: 'MSM Design Studio | Architects & Interior Designers in Kolkata',
-  desc: 'Architects and interior designers on Park Street, Kolkata: architecture, construction, turnkey interiors, facades, 3D renders and scale models.',
+  desc: 'Architects and interior designers on Park Street, Kolkata: architectural services, building construction, interior services, facades, 3D renders and scale models.',
   head: `<link rel="preload" as="image" href="/resources/thumbs/hero/apartment-curved-balconies-dusk-phone.webp" media="(max-width: 760px) and (orientation: portrait)" fetchpriority="high">
 <link rel="preload" as="image" media="(min-width: 760.1px), (orientation: landscape)" fetchpriority="high" href="/resources/hero/apartment-curved-balconies-dusk.webp" imagesrcset="/resources/thumbs/hero/apartment-curved-balconies-dusk-1100.webp 1100w, /resources/hero/apartment-curved-balconies-dusk.webp 1672w" imagesizes="100vw">
 `,
@@ -279,8 +279,8 @@ ${cta('Planning something like this?', 'Tell us about your site and what you wan
 
 page({
   url: '/services/', crumbs: [['Services', '/services/']],
-  title: 'Architecture, Construction & Interior Services in Kolkata | MSM Design',
-  desc: 'Architecture, construction, turnkey interiors, facade design, 3D renders and scale models from one Kolkata studio, with published starting rates.',
+  title: 'Architectural, Construction & Interior Services in Kolkata | MSM Design',
+  desc: 'Architectural services, building construction, interior services, facade design and construction, 3D renders and scale models from one Kolkata studio, with published starting rates.',
   body: `<header class="page-head container">
   <h1>Services</h1>
   <p class="lead">Take one part, such as a set of renders, or hand us the whole job from drawings to handover. Starting rates are listed for each.</p>
@@ -307,7 +307,7 @@ SERVICES.forEach(s => {
     <h1>${esc(s.h1)}</h1>
     <p class="lead">${esc(s.lead)}</p>
     <p class="svc-price">${esc(s.price)}</p>
-    <div class="head-actions"><a class="btn btn--gold" href="${WA(`Hi MSM Design, I'd like to ask about ${s.name.toLowerCase()}.`)}" ${EXT}>Ask about this service</a><a class="btn btn--ghost" href="${s.rates}">See rates</a></div>
+    <div class="head-actions"><a class="btn btn--gold" href="${WA(`Hi MSM Design, I'd like to ask about ${s.name}.`)}" ${EXT}>Ask about this service</a><a class="btn btn--ghost" href="${s.rates}">See rates</a></div>
   </div>
   <div class="head-img">${img(s.cover, s.coverAlt, '(max-width: 900px) 92vw, 600px', true)}</div>
 </header>
@@ -323,14 +323,14 @@ ${s.gallery.map(([src, alt]) => { const z = SIZES[src]; const ar = (z[0] / z[1])
   </div>
   <p class="after"><a class="link-arrow" href="/projects/${s.filter ? '?show=' + s.filter + '#work' : ''}">${esc(s.more)}</a></p>
 </div></section>
-${cta(esc(s.ask), 'Send the plan or a few photos on WhatsApp. We usually reply within a day.', `Hi MSM Design, I'd like to ask about ${s.name.toLowerCase()}.`)}`
+${cta(esc(s.ask), 'Send the plan or a few photos on WhatsApp. We usually reply within a day.', `Hi MSM Design, I'd like to ask about ${s.name}.`)}`
   });
 });
 
 page({
   url: '/pricing.html', file: 'pricing.html', cls: 'inner page-rates', rates: true, rateCss: true, crumbs: [['Pricing', '/pricing.html']],
   title: 'Pricing & Rate Chart 2026 | MSM Design Studio, Kolkata',
-  desc: 'Kolkata 2026 rates: construction from ₹1,800/sq ft, turnkey interiors from ₹1,400/sq ft, plus design and labour rates, brands, scope and payment stages.',
+  desc: 'Kolkata 2026 rates: interior services from ₹1,400/sq ft, building construction from ₹1,800/sq ft, plus design and labour rates, brands, scope and payment stages.',
   body: fill(read('pricing.html'), { QUOTE })
 });
 page({
