@@ -95,6 +95,7 @@ p { margin: 0; }
 /* 1. Hero */
 .hero { position: relative; display: flex; align-items: flex-end; min-height: 100vh; min-height: 100svh; overflow: hidden; }
 .hero-media { position: absolute; inset: 0; }
+.hero-media picture { display: contents; }
 .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; animation: heroPush 18s var(--ease) both; }
 @keyframes heroPush { from { transform: scale(1.12); } to { transform: scale(1.0); } }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(14,11,8,.62) 0%, rgba(14,11,8,.25) 45%, rgba(14,11,8,0) 70%), linear-gradient(180deg, rgba(14,11,8,.55) 0%, rgba(14,11,8,.12) 30%, rgba(14,11,8,.35) 55%, rgba(14,11,8,.92) 100%); }
@@ -238,6 +239,9 @@ p { margin: 0; }
 .estimator__value { margin: 8px 0 6px; color: var(--brass); font: 400 clamp(24px, 2.5vw, 32px) var(--font-serif); line-height: 1.2; }
 .estimator__meta { margin-bottom: 18px; color: var(--muted-d); font-size: 13.5px; line-height: 1.55; }
 .estimator__out .btn { width: 100%; }
+.estimator__out:focus { outline: none; }
+.estimator__consent, .estimator__saved { margin: 14px 0 0; color: var(--muted-d); font-size: 13.5px; line-height: 1.55; }
+.estimator__saved:empty { display: none; }
 
 /* 8. Studio + reviews */
 .panel-light { background: var(--paper); color: var(--ink-on-paper); }
@@ -345,7 +349,7 @@ p { margin: 0; }
 }
 @media (max-width: 760px) {
   body { padding-bottom: 64px; }
-  .action-bar { position: fixed; inset: auto 0 0; z-index: 80; display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: rgba(20,17,13,.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid var(--line-d); }
+  .action-bar { position: fixed; inset: auto 0 0; z-index: 80; display: grid; grid-template-columns: 1fr 1.6fr 1.4fr; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: rgba(20,17,13,.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid var(--line-d); }
   .action-bar a { display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid rgba(239,230,214,.3); border-radius: var(--r); font-weight: 600; }
   .action-bar a.is-primary { border-color: var(--brass); background: var(--brass); color: var(--brass-ink); }
   .hero-inner { padding-top: 110px; padding-bottom: 104px; }

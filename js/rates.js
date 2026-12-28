@@ -76,6 +76,8 @@
       }
     };
 
+    var from = ''; /* name and number for the WhatsApp message, once given */
+
     function inr(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
 
     function fillTiers() {
@@ -84,7 +86,7 @@
       tierEl.innerHTML = '';
       d.tiers.forEach(function (t, i) {
         var o = document.createElement('option');
-        o.value = i; o.textContent = t.name;
+        o.value = t.name; o.textContent = t.name;
         tierEl.appendChild(o);
       });
       tierEl.selectedIndex = (prev > 0 && prev < d.tiers.length) ? prev : 1;
@@ -120,7 +122,8 @@
       var summary = d.label + ' · ' + t.name.replace(' (Recommended)', '') + ' package · ' +
         area.toLocaleString('en-IN') + ' sq ft' + (toilets ? ' · ' + toilets + ' toilets' : '') +
         ' · estimate ' + valEl.textContent + ' + GST';
-      cta.href = WA + '?text=' + encodeURIComponent('Hi MSM Design, I used the estimator on your website:\n' + summary + '\nPlease share a detailed quotation.');
+      document.getElementById('estSummary').value = summary;
+      cta.href = WA + '?text=' + encodeURIComponent('Hi MSM Design, I used the estimator on your website:\n' + summary + '\nPlease share a detailed quotation.' + from);
     }
 
     typeEl.addEventListener('change', function () { tierEl.selectedIndex = 1; fillTiers(); calc(); });
@@ -128,6 +131,45 @@
       el.addEventListener('input', calc);
       el.addEventListener('change', calc);
     });
+    /* ---------- free estimate: contact details first, then the cost ---------- */
+    var form = document.getElementById('estimator');
+    var saved = document.getElementById('estSaved');
+    var checked = ['estArea', 'estName', 'estPhone', 'estEmail'].map(function (id) { return document.getElementById(id); });
+    function mark(el) {
+      var ok = el.checkValidity(), err = document.getElementById(el.id + '-err');
+      el.closest('.field').classList.toggle('has-err', !ok);
+      el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      el.setAttribute('aria-describedby', err.id);
+      err.hidden = ok;
+      return ok;
+    }
+    checked.forEach(function (el) {
+      el.addEventListener('input', function () { if (el.getAttribute('aria-invalid') === 'true') mark(el); });
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = checked.filter(function (el) { return !mark(el); });
+      if (bad.length) { bad[0].focus(); return; }
+      var result = document.getElementById('estResult');
+      if (!result.hidden) return; /* Enter pressed again after the estimate is out */
+      from = '\n\nName: ' + checked[1].value.trim() + '\nPhone: ' + checked[2].value.trim();
+      calc();
+      var data = new FormData(form);
+      document.getElementById('estContact').hidden = true;
+      result.hidden = false;
+      result.focus();
+      /* the visitor gets the estimate even if saving fails; keepalive finishes the send if they leave */
+      fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' }, keepalive: true })
+        .then(function (res) {
+          if (!res.ok) throw new Error(res.status);
+          saved.textContent = 'We have your details and will contact you about this project.';
+          document.dispatchEvent(new CustomEvent('msm:lead', { detail: { method: 'estimate', service: typeEl.value } }));
+        })
+        .catch(function () {
+          saved.textContent = 'Your details did not reach us. Please send this estimate on WhatsApp so we can follow up.';
+        });
+    });
+
     /* pricing.html?type=interior opens the estimator on interiors */
     if (new URLSearchParams(location.search).get('type') === 'interior') typeEl.value = 'interior';
     fillTiers();

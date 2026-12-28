@@ -252,7 +252,7 @@
       var showCase = function (i) {
         var c = CASES[i]; currentCase = i;
         var set2 = function (img, n) {
-          img.srcset = RES + 'thumbs/case-studies/' + c.slug + '/' + n + '.webp 760w, ' + caseSrc(c, n) + ' 1200w';
+          img.srcset = RES + 'thumbs/case-studies/' + c.slug + '/' + n + '.webp 608w, ' + RES + 'mid/case-studies/' + c.slug + '/' + n + '.webp 1000w, ' + caseSrc(c, n) + ' 1200w';
           img.src = caseSrc(c, n);
         };
         set2(caseRender, 'render'); caseRender.alt = '3D image: ' + c.title.toLowerCase();
@@ -264,8 +264,6 @@
           b.classList.toggle('is-active', j === i);
           b.setAttribute('aria-pressed', j === i ? 'true' : 'false');
         });
-        var n = CASES[(i + 1) % CASES.length];
-        new Image().src = caseSrc(n, 'render'); new Image().src = caseSrc(n, 'built');
       };
       CASES.forEach(function (c, i) {
         var b = document.createElement('button');
@@ -318,7 +316,8 @@
           b.setAttribute('data-gallery', 'interiors'); b.setAttribute('data-start', it.i);
           b.setAttribute('aria-label', 'Open ' + it.im.alt.toLowerCase());
           var img = document.createElement('img');
-          if (!k) { img.srcset = it.im.thumb + ' 760w, ' + it.im.src + ' 1600w'; img.sizes = '(max-width: 760px) 92vw, 640px'; }
+          img.loading = 'lazy';
+          if (!k) { img.srcset = it.im.thumb + ' ' + it.im.w + 'w, ' + it.im.src.replace(RES, RES + 'mid/') + ' 1000w, ' + it.im.src + ' 1600w'; img.sizes = '(max-width: 760px) 92vw, 640px'; }
           img.src = k ? it.im.thumb : it.im.src; img.alt = it.im.alt; img.decoding = 'async';
           b.appendChild(img); roomGrid.appendChild(b);
         });
