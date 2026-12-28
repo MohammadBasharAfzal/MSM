@@ -6,31 +6,50 @@
 <form class="estimator" id="estimator" method="POST" action="https://formspree.io/f/mjgekbay" novalidate>
       <div class="estimator__head">
         <h2>Get a free estimate</h2>
-        <p>Pick a package, enter your area and tell us where to reach you. You will see an approximate cost straight away. The final cost is fixed in a signed BOQ after a site visit.</p>
+        <p>Two short steps. We send you an approximate range by email or WhatsApp. The final cost is fixed in a signed BOQ after a site visit.</p>
       </div>
-      <div class="estimator__form">
-        <div class="field"><label for="estType">Project type</label>
-          <select id="estType" name="project_type"><option value="construction">Construction (built-up area)</option><option value="interior">Turnkey interiors (carpet area)</option></select></div>
-        <div class="field"><label for="estTier">Package</label><select id="estTier" name="package"></select></div>
-        <div class="field"><label for="estArea" id="estAreaLbl">Built-up area (sq ft)</label><input type="number" id="estArea" name="area_sq_ft" min="100" step="1" value="1500" inputmode="numeric" required><p class="field-err" id="estArea-err" hidden>Enter an area of 100 sq ft or more.</p></div>
-        <div class="field" id="estToiletWrap" hidden><label for="estToilets">Number of toilets</label><input type="number" id="estToilets" name="toilets" min="0" max="12" step="1" value="2" inputmode="numeric"></div>
-      </div>
-      <div class="estimator__out" id="estContact">
-        <div class="field"><label for="estName">Your name</label><input type="text" id="estName" name="name" autocomplete="name" pattern=".*\S.*" required><p class="field-err" id="estName-err" hidden>Add your name.</p></div>
-        <div class="field"><label for="estPhone">Mobile number</label><input type="tel" id="estPhone" name="phone" autocomplete="tel" placeholder="+91" pattern="\s*(\+?91|0)?[\s\-]*[6-9]([\s\-]*[0-9]){9}\s*|\s*\+(?!91)([\s\-]*[0-9]){8,15}\s*" required><p class="field-err" id="estPhone-err" hidden>Enter a 10-digit mobile number. Outside India, start with + and the country code.</p></div>
-        <div class="field"><label for="estEmail">Email</label><input type="email" id="estEmail" name="email" autocomplete="email" required><p class="field-err" id="estEmail-err" hidden>Enter an email address, like name@example.com.</p></div>
+      <div class="estimator__out">
+        <div id="estStep1">
+          <h3 class="estimator__step" tabindex="-1">Step 1 of 2: Your details</h3>
+          <div class="estimator__form">
+            <div class="field"><label for="estPhone">Mobile number</label><input type="tel" id="estPhone" name="phone" autocomplete="tel" inputmode="tel" maxlength="17" placeholder="98765 43210" required><p class="field-err" id="estPhone-err" hidden>Enter a 10-digit Indian mobile number starting with 6, 7, 8 or 9.</p>
+              <label class="check" for="estWa"><input type="checkbox" id="estWa" name="whatsapp" value="Yes"> This number is on WhatsApp</label></div>
+            <div class="field"><label for="estName">Your name</label><input type="text" id="estName" name="name" autocomplete="name" maxlength="60" required><p class="field-err" id="estName-err" hidden>Enter your name using letters only, at least 2.</p></div>
+            <div class="field"><label for="estEmail">Email</label><input type="email" id="estEmail" name="email" autocomplete="email" maxlength="100" required><p class="field-err" id="estEmail-err" hidden>Enter an email address, like name@example.com.</p></div>
+            <div class="field"><label for="estPin">Pincode</label><input type="text" id="estPin" name="pincode" autocomplete="postal-code" inputmode="numeric" maxlength="6" placeholder="700017" required><p class="field-err" id="estPin-err" hidden>Enter a 6-digit pincode, like 700017.</p></div>
+          </div>
+          <button type="submit" class="btn btn--gold">Next</button>
+          <p class="estimator__consent">All fields are required. By continuing, you agree that MSM Design Studio may save these details and call, WhatsApp or email you about this project.</p>
+        </div>
+        <div id="estStep2" hidden>
+          <h3 class="estimator__step" tabindex="-1">Step 2 of 2: Your project</h3>
+          <div class="estimator__form">
+            <div class="field"><label for="estType">Project type</label>
+              <select id="estType" name="project_type"><option value="construction">Construction (built-up area)</option><option value="interior">Turnkey interiors (carpet area)</option></select></div>
+            <div class="field"><label for="estTier">Package</label><select id="estTier" name="package"></select></div>
+            <div class="field"><label for="estArea" id="estAreaLbl">Built-up area (sq ft)</label><input type="number" id="estArea" name="area_sq_ft" min="100" max="100000" step="1" inputmode="numeric" placeholder="1500" required><p class="field-err" id="estArea-err" hidden>Enter a whole number from 100 to 1,00,000 sq ft.</p></div>
+            <div class="field" id="estToiletWrap" hidden><label for="estToilets">Number of toilets</label><input type="number" id="estToilets" name="toilets" min="0" max="20" step="1" value="2" inputmode="numeric" required><p class="field-err" id="estToilets-err" hidden>Enter a whole number from 0 to 20.</p></div>
+            <div class="field field--full"><label for="estDetails">Anything else? <span class="opt">(optional)</span></label><textarea id="estDetails" name="details" maxlength="500" rows="3"></textarea></div>
+          </div>
+          <fieldset class="estimator__send"><legend>Send my estimate by</legend>
+            <label class="check"><input type="radio" name="send_to" value="email" checked> Email</label>
+            <label class="check" id="estByWa"><input type="radio" name="send_to" value="whatsapp"> WhatsApp</label>
+          </fieldset>
+          <div class="estimator__actions"><button type="button" class="btn btn--ghost" id="estBack">Back</button><button type="submit" class="btn btn--gold">Send my free estimate</button></div>
+        </div>
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-        <input type="hidden" name="_subject" value="Free estimate request from the website">
+        <input type="hidden" name="_subject" id="estSubject">
+        <input type="hidden" name="lead_id" id="estLead">
+        <input type="hidden" name="step" id="estStepNo">
         <input type="hidden" name="estimate" id="estSummary">
-        <button type="submit" class="btn btn--gold">Show my estimate</button>
-        <p class="estimator__consent">By continuing, you agree that MSM Design Studio may call, WhatsApp or email you about this project.</p>
-      </div>
-      <div class="estimator__out" id="estResult" tabindex="-1" aria-live="polite" hidden>
-        <div class="estimator__label">Approximate cost</div>
-        <div class="estimator__value" id="estValue">—</div>
-        <div class="estimator__meta" id="estMeta"></div>
-        <a href="https://wa.me/918282938283" class="btn btn--gold" id="estCta" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
-        <p class="estimator__saved" id="estSaved" role="status"></p>
+        <div id="estResult" tabindex="-1" hidden>
+          <h3 class="estimator__label">Approximate range</h3>
+          <div class="estimator__value" id="estValue"></div>
+          <div class="estimator__meta" id="estMeta"></div>
+          <p class="estimator__approx">This is an approximate range, not a final quotation.</p>
+          <p class="estimator__saved" id="estSaved" role="status"></p>
+          <div class="estimator__actions"><button type="button" class="btn btn--ghost" id="estEdit">Change project details</button><a href="https://wa.me/918282938283" class="btn btn--gold" id="estCta" target="_blank" rel="noopener noreferrer">Open in WhatsApp</a></div>
+        </div>
       </div>
     </form>
 </div>

@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://msm-design.in';
-const V = '20261228a';
+const V = '20261228b';
 const { PROJECTS, SERVICES } = require('./content.js');
 
 global.window = {};
