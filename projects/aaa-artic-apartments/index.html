@@ -155,10 +155,10 @@
           <h3 class="estimator__step" tabindex="-1">Step 2 of 2: Your project</h3>
           <div class="estimator__form">
             <div class="field"><label for="estType">Project type</label>
-              <select id="estType" name="project_type"><option value="construction">Building Construction (built-up area)</option><option value="interior">Interior Services (carpet area)</option></select></div>
+              <select id="estType" name="project_type"><option value="interior">Interior Services (carpet area)</option><option value="construction">Building Construction (built-up area)</option></select></div>
             <div class="field"><label for="estTier">Package</label><select id="estTier" name="package"></select></div>
-            <div class="field"><label for="estArea" id="estAreaLbl">Built-up area (sq ft)</label><input type="number" id="estArea" name="area_sq_ft" min="100" max="100000" step="1" inputmode="numeric" placeholder="1500" required><p class="field-err" id="estArea-err" hidden>Enter a whole number from 100 to 1,00,000 sq ft.</p></div>
-            <div class="field" id="estToiletWrap" hidden><label for="estToilets">Number of toilets</label><input type="number" id="estToilets" name="toilets" min="0" max="20" step="1" value="2" inputmode="numeric" required><p class="field-err" id="estToilets-err" hidden>Enter a whole number from 0 to 20.</p></div>
+            <div class="field"><label for="estArea" id="estAreaLbl">Carpet area (sq ft)</label><input type="number" id="estArea" name="area_sq_ft" min="100" max="100000" step="1" inputmode="numeric" placeholder="1500" required><p class="field-err" id="estArea-err" hidden>Enter a whole number from 100 to 1,00,000 sq ft.</p></div>
+            <div class="field" id="estToiletWrap"><label for="estToilets">Number of toilets</label><input type="number" id="estToilets" name="toilets" min="0" max="20" step="1" value="2" inputmode="numeric" required><p class="field-err" id="estToilets-err" hidden>Enter a whole number from 0 to 20.</p></div>
             <div class="field field--full"><label for="estDetails">Anything else? <span class="opt">(optional)</span></label><textarea id="estDetails" name="details" maxlength="500" rows="3"></textarea></div>
           </div>
           <div class="estimator__actions"><button type="button" class="btn btn--ghost" id="estBack">Back</button><button type="submit" class="btn btn--gold">Send my free quote</button></div>
