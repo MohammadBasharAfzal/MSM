@@ -74,7 +74,7 @@ exports.PROJECTS = [
 
 exports.SERVICES = [
   {
-    slug: 'architecture', name: 'Architecture', h1: 'Architectural design in Kolkata',
+    slug: 'architecture', name: 'Architectural Services', h1: 'Architectural design in Kolkata',
     title: 'Architectural Design in Kolkata | Plans & Working Drawings | MSM Design',
     desc: 'Architects in Kolkata for 2D planning, concept design and full working drawings. Fees from ₹20 per sq ft of built-up area.',
     short: 'Plans, elevations and working drawings',
@@ -89,7 +89,7 @@ exports.SERVICES = [
     ask: 'Have a plot or a plan already?'
   },
   {
-    slug: 'construction', name: 'Construction', h1: 'House construction in Kolkata',
+    slug: 'construction', name: 'Building Construction', h1: 'House construction in Kolkata',
     title: 'House Construction in Kolkata from ₹1,800/sq ft | MSM Design',
     desc: 'Residential construction in Kolkata with material and labour, from ₹1,800 per sq ft. Named brands, stage-wise payments and architect-led supervision.',
     short: 'Residential building with material and labour',
@@ -104,7 +104,7 @@ exports.SERVICES = [
     ask: 'Ready to build?'
   },
   {
-    slug: 'interiors', name: 'Turnkey interiors', h1: 'Turnkey interiors in Kolkata',
+    slug: 'interiors', name: 'Interior Services', h1: 'Turnkey interiors in Kolkata',
     title: 'Turnkey Interior Designers in Kolkata from ₹1,400/sq ft | MSM Design',
     desc: 'Turnkey home interiors in Kolkata from ₹1,400 per sq ft of carpet area: design, carpentry, ceilings, lighting, painting and supervision.',
     short: 'Homes and offices, from design to handover',
@@ -119,7 +119,7 @@ exports.SERVICES = [
     ask: 'Planning a home or office?'
   },
   {
-    slug: 'facades', name: 'Facades', h1: 'Facade and elevation design in Kolkata',
+    slug: 'facades', name: 'Facade Design and Construction', h1: 'Facade and elevation design in Kolkata',
     title: 'Facade & Elevation Design in Kolkata | MSM Design',
     desc: 'Facade and elevation design in Kolkata for villas, apartments and commercial buildings, with 3D views, material boards and lighting.',
     short: 'Elevations, materials and lighting',
@@ -127,13 +127,13 @@ exports.SERVICES = [
     price: 'Exterior 3D views from ₹8,000 for two', rates: '/pricing.html#design',
     cover: F + 'glass-fins-commercial-facade', coverAlt: 'Render of a commercial facade with tall glass and bronze fins',
     includes: ['Front elevation options', '3D views from the street', 'Material and colour board', 'Facade lighting design', 'Boundary wall and gate design'],
-    excludes: ['Structural design', 'Facade construction', 'Authority approvals'],
+    excludes: ['Structural design', 'Authority approvals'],
     galleryTitle: 'Facade designs', filter: 'elevation', more: 'See all facade designs',
     gallery: [[F + 'gold-commercial-facade-rain', 'Commercial building with a gold metal facade'], [F + 'jaali-residence-dusk', 'Residence with jaali screens at dusk'], [F + 'apartment-glass-facade-street', 'Apartment building with planted glass balconies'], [F + 'minaret-tower-facade-night', 'Building with a minaret and arched entrance'], [F + 'school-colour-material-palette', 'Colour and material palette for a school'], [F + 'classical-porch-detail', 'Columned porch of a classical villa']],
     ask: 'Want to see your building first?'
   },
   {
-    slug: '3d-renders-models', name: '3D renders and models', h1: '3D renders and scale models',
+    slug: '3d-renders-models', name: '3D Renders and Models', h1: '3D renders and scale models',
     title: '3D Rendering & Architectural Scale Models in Kolkata | MSM Design',
     desc: '3D interior and exterior renders and hand-built architectural scale models in Kolkata. Interior renders from ₹30 per sq ft.',
     short: 'See the space before it is built',
