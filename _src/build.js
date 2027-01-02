@@ -136,7 +136,7 @@ const BUSINESS = {
   address: { '@type': 'PostalAddress', streetAddress: '163, Ustad Eneyat Khan Road, Park Street', addressLocality: 'Kolkata', addressRegion: 'WB', postalCode: '700017', addressCountry: 'IN' },
   areaServed: 'Kolkata', legalName: 'MSM DESIGN STUDIO', taxID: '19ACCFM6357L1ZO',
   sameAs: ['https://www.instagram.com/msm.designstudio/', 'https://www.youtube.com/@msmdesignstudio', 'https://www.facebook.com/people/MSM-Design-Studio/61582014998999/'],
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '5.0', reviewCount: '58', bestRating: '5', worstRating: '1' }
+  aggregateRating: { '@type': 'AggregateRating', ratingValue: '5.0', reviewCount: '56', bestRating: '5', worstRating: '1' }
 };
 
 /* crumbs: [[name, url], ...] without Home */
