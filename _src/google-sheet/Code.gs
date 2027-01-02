@@ -162,7 +162,7 @@ function sendEstimate_(c, q, pdf) {
     subject: 'Your project estimation from MSM Design Studio',
     body: 'Dear ' + name + ',\n\n' + intro + '\n\n' +
       facts.map(function (f) { return f[0] + ': ' + f[1]; }).join('\n') + '\n\n' + note + '\n\n' + next + '\n\n' +
-      'Regards,\n\n' + SIGN.name + '\n' + SIGN.role + ' | MSM Design Studio\nM: ' + SIGN.phone + '\nE: ' + STUDIO_EMAIL + '\nW: ' + SIGN.site + '\n' + SIGN.tagline,
+      'Regards,\n\n' + SIGN.name + '\n' + SIGN.role + ' | MSM Design Studio\nM: ' + SIGN.phone + '\nE: ' + STUDIO_EMAIL + '\nW: ' + SIGN.site + '\nInstagram: https://www.instagram.com/' + SIGN.instagram + '\n' + SIGN.tagline,
     htmlBody: '<div style="max-width:600px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#333333">' +
       p + 'Dear ' + esc_(name) + ',</p>' + p + intro + '</p>' +
       '<table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;margin:0 0 16px">' +
@@ -187,6 +187,7 @@ function signature_() {
     '<tr><td style="font-size:16px;font-weight:bold;color:#1a1a1a;letter-spacing:0.5px;padding-bottom:2px">' + SIGN.name.toUpperCase() + '</td></tr>' +
     '<tr><td style="font-size:12px;color:#555555;letter-spacing:0.5px;padding-bottom:10px">' + SIGN.role.toUpperCase() + ' &nbsp;|&nbsp; MSM DESIGN STUDIO</td></tr>' +
     row('M', a('tel:' + SIGN.phone.replace(/ /g, ''), SIGN.phone)) + row('E', a('mailto:' + STUDIO_EMAIL, STUDIO_EMAIL)) + row('W', a('https://' + SIGN.site, SIGN.site)) +
+    row('Instagram', a('https://www.instagram.com/' + SIGN.instagram, '@' + SIGN.instagram)) +
     '<tr><td style="font-size:10px;color:#777777;font-style:italic;padding-top:5px">' + SIGN.tagline + '</td></tr></table></td></tr></table>';
 }
 
@@ -288,7 +289,7 @@ function dateText_(d) {
   return n + (n > 10 && n < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th') + ' ' + p[1] + ' ' + p[2];
 }
 
-var SIGN = { name: 'Hammad', role: 'Management Head', phone: '+91 82829 38283', site: 'msm-design.in', tagline: 'Designing Spaces, Building Dreams' };
+var SIGN = { name: 'Hammad', role: 'Management Head', phone: '+91 82829 38283', site: 'msm-design.in', instagram: 'msm.designstudio', tagline: 'Designing Spaces, Building Dreams' };
 
 var TERMS = [
   'As per the ongoing, unforeseen geopolitical situations, any fluctuation in material or execution costs shall be borne by the client. All such price revisions will be discussed and mutually agreed upon. The client is required to provide timely approval on revised costs; any delay in decision-making may directly impact and extend the project timeline, for which the contractor shall not be held responsible.',
